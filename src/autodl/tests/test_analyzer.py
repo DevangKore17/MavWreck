@@ -2,7 +2,7 @@ import pytest
 import torch
 import torch.nn as nn
 
-from autodl.analyzer.analyzer import analyze_layers, analyze_memory, analyze_parameters
+from autodl.analyzer.analyzer import analyze_device_dtype, analyze_input_output, analyze_layers, analyze_memory, analyze_parameters
 
 def test_analyze_parameters():
     # Arrange
@@ -65,3 +65,30 @@ def test_analyze_layers():
     assert isinstance(layer_info, dict)
     assert len(layer_info) == 3
     assert layer_info == expected_layer_info
+
+def test_analyze_devices_dtypes():
+    #Arrange
+    model = nn.Linear(10, 5)
+    expected_devices = {torch.device("cpu")}
+    expected_dtypes = {torch.float32}
+
+    #Act
+    devices, dtypes = analyze_device_dtype(model)
+
+    #Assert
+    assert devices == expected_devices
+    assert dtypes == expected_dtypes
+
+def test_analyze_input_output():
+    # Arrange
+    model = nn.Linear(10, 5)
+    input_shape = (1, 10)
+    expected_input_shape = (1, 10)
+    expected_output_shape = (1, 5)
+
+    # Act
+    input_shape, output_shape = analyze_input_output(model, input_shape)
+
+    # Assert
+    assert input_shape == expected_input_shape
+    assert output_shape == expected_output_shape
