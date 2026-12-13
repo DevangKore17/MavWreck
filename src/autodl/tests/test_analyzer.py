@@ -3,13 +3,15 @@ import pytest
 import torch
 import torch.nn as nn
 
-from autodl.analyzer.analyzer import (
+from autodl.models.analyzer import (
     analyze_device_dtype,
     analyze_input_output,
     analyze_layers,
     analyze_memory,
+    analyze_model,
     analyze_parameters,
 )
+from autodl.models.model_info import ModelInfo
 
 
 # Custom models for output testing
@@ -276,3 +278,21 @@ def test_analyze_input_output_empty_dict():
     output_shape = analyze_input_output(model, (1, 10))
 
     assert output_shape == {}
+
+def test_analyze_model_info():
+    model = nn.Linear(10, 5)
+    input_shape = (1, 10)
+
+    model_info = analyze_model(model, input_shape)
+
+    assert isinstance(model_info, ModelInfo)
+    assert model_info.total_params == 55
+    assert model_info.trainable_params == 55
+    assert model_info.parameter_memory == 220
+    assert model_info.buffer_memory == 0
+    assert isinstance(model_info.layers, dict)
+    assert isinstance(model_info.devices, set)
+    assert isinstance(model_info.dtypes, set)
+    assert model_info.layers[""]["type"] == "Linear"
+    assert model_info.layers[""]["num_parameters"] == 55
+    assert model_info.output_shapes == (1, 5)

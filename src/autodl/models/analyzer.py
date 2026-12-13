@@ -1,8 +1,8 @@
-from xml.parsers.expat import model
 
-from torch import device, dtype
 import torch
 import torch.nn as nn
+
+from autodl.models.model_info import ModelInfo
 
 def analyze_parameters(model: nn.Module):
     total_params = sum(p.numel() for p in model.parameters())
@@ -100,3 +100,21 @@ def analyze_input_output(model: nn.Module, input_shape: tuple):
     raise TypeError(
     f"Unsupported model output type: {type(output).__name__}"
 )
+
+def analyze_model(model: nn.Module, input_shape: tuple) -> ModelInfo:
+    total_params, trainable_params = analyze_parameters(model)
+    parameter_memory, buffer_memory = analyze_memory(model)
+    layers = analyze_layers(model)
+    devices, dtypes = analyze_device_dtype(model)
+    output_shapes = analyze_input_output(model, input_shape)
+
+    return ModelInfo(
+        total_params=total_params,
+        trainable_params=trainable_params,
+        parameter_memory=parameter_memory,
+        buffer_memory=buffer_memory,
+        layers=layers,
+        devices=devices,
+        dtypes=dtypes,
+        output_shapes=output_shapes
+    )
