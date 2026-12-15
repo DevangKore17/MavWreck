@@ -10,8 +10,3 @@ __pycache__/
 *.engine
 .env
 .DS_Store
-.Agent.md
-.vscode/
-*.egg-info/
-build/
-dist/
