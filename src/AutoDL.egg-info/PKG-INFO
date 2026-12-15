@@ -1,8 +1,0 @@
-Metadata-Version: 2.4
-Name: AutoDL
-Version: 0.1.0
-Summary: Automatic model optimization for heterogeneous computing infrastructure
-Requires-Python: >=3.10.0
-Description-Content-Type: text/markdown
-Requires-Dist: torch
-Requires-Dist: torchvision
