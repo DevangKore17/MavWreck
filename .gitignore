@@ -10,3 +10,5 @@ __pycache__/
 *.engine
 .env
 .DS_Store
+graphify-out/
+agent.md
