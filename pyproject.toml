@@ -10,8 +10,10 @@ readme="README.md"
 requires-python= ">=3.10.0"
 dependencies=[
     'torch',
-    'torchvision'
+    'torchvision'   
     'psutil'
+    'py-cpuinfo'
+    'ONNXRuntime'
 ]
 
 [tool.setuptools.packages.find]
