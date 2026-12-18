@@ -10,6 +10,8 @@ __pycache__/
 *.engine
 .env
 .DS_Store
+graphify-out/
+.agents/
 .vscode/
 *.egg-info/
 build/

@@ -1,6 +1,12 @@
 from dataclasses import dataclass
 
 @dataclass(frozen=True)
+class GPUInfo:
+    device_index: int
+    name: str
+    total_memory: int
+
+@dataclass(frozen=True)
 class HardwareInfo:
 
     """Hardware information.
@@ -13,6 +19,9 @@ class HardwareInfo:
     logical_cores: int
     total_ram: int
     available_ram: int
-    gpu_available: bool
-    gpu_name: str | None
-    gpu_memory: int | None
+    gpus: tuple[GPUInfo, ...]
+    os_name: str
+    os_release: str
+    os_version: str
+    
+
