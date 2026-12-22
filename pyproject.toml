@@ -1,21 +1,21 @@
 [build-system]
-requires=["setuptools >= 68.0.0"]
-build-backend= "setuptools.build_meta"
+requires = ["setuptools >= 68.0.0"]
+build-backend = "setuptools.build_meta"
 
 [project]
-name="AutoDL"
-version="0.1.0"
-description="Automatic model optimization for heterogeneous computing infrastructure"
-readme="README.md"
-requires-python= ">=3.10.0"
-dependencies=[
-    'torch',
-    'torchvision'   
-    'psutil'
-    'py-cpuinfo'
-    'ONNXRuntime'
+name = "AutoDL"
+version = "0.1.0"
+description = "Automatic model optimization for heterogeneous computing infrastructure"
+readme = "README.md"
+requires-python = ">=3.10.0"
+dependencies = [
+    "torch",
+    "torchvision",
+    "psutil",
+    "py-cpuinfo",
+    "onnx",
+    "onnxruntime",
 ]
 
 [tool.setuptools.packages.find]
-where=["src"]
-
+where = ["src"]
